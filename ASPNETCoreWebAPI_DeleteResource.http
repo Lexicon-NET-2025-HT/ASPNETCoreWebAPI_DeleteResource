@@ -1,0 +1,49 @@
+@ASPNETCoreWebAPI_Pagination_HostAddress = https://localhost:8000
+
+### Hämta alla produkter
+
+GET {{ASPNETCoreWebAPI_Pagination_HostAddress}}/api/products?page=2&pageSize=20
+Accept: application/json
+
+### Hämta produkt baserat på ID
+
+GET {{ASPNETCoreWebAPI_Pagination_HostAddress}}/api/products/24
+Accept: application/json
+
+
+### Uppdatera produkt (DTO Patch)
+
+PATCH {{ASPNETCoreWebAPI_Pagination_HostAddress}}/api/products/22
+Content-Type: application/json
+
+{
+  "name": "Svart T-Shirt",
+  "price": 299,
+  "inStock": false
+}
+
+### Uppdatera produkt (JSON Patch)
+
+### Uppdatera produkt
+
+PATCH {{ASPNETCoreWebAPI_Pagination_HostAddress}}/api/products/22
+Content-Type: application/json-patch+json
+
+[
+  { 
+    "op": "replace", 
+    "path": "/inStock", 
+    "value": true 
+  },
+  { 
+    "op": "replace", 
+    "path": "/category", 
+    "value": "T-Shirts" 
+  }
+]
+
+
+### Radera produkt
+
+DELETE {{ASPNETCoreWebAPI_Pagination_HostAddress}}/api/products/24
+Accept: application/json
